@@ -126,7 +126,6 @@ function renderNextTraining() {
   });
 
   const next = trainings[nextTrainingIndex];
-  renderConfirmations(next);
   const detailsAreOpen = Boolean(next) && nextTrainingIndex === selectedIndex;
   nextTrainingButton.setAttribute("aria-expanded", String(detailsAreOpen));
   nextTrainingActionLabel.textContent = detailsAreOpen ? "Details schließen" : "Details öffnen";
@@ -195,6 +194,7 @@ function render() {
   });
 
   const training = trainings[selectedIndex];
+  renderConfirmations(training);
   trainingDetail.hidden = !training;
   emptyDetail.hidden = Boolean(training) || trainings.length === 0;
   if (!training) return;
