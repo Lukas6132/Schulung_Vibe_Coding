@@ -6,6 +6,7 @@ const emptyNextTraining = document.querySelector("#empty-next-training");
 const nextTrainingTitle = document.querySelector("#next-training-title");
 const nextTrainingTime = document.querySelector("#next-training-time");
 const nextTrainingPlace = document.querySelector("#next-training-place");
+const nextTrainingActionLabel = document.querySelector("#next-training-action-label");
 const trainingList = document.querySelector("#training-list");
 const emptyTrainings = document.querySelector("#empty-trainings");
 const emptyDetail = document.querySelector("#empty-detail");
@@ -115,6 +116,9 @@ function renderNextTraining() {
   });
 
   const next = trainings[nextTrainingIndex];
+  const detailsAreOpen = Boolean(next) && nextTrainingIndex === selectedIndex;
+  nextTrainingButton.setAttribute("aria-expanded", String(detailsAreOpen));
+  nextTrainingActionLabel.textContent = detailsAreOpen ? "Details schließen" : "Details öffnen";
   nextTrainingButton.hidden = !next;
   emptyNextTraining.hidden = Boolean(next);
   if (!next) return;
@@ -134,9 +138,26 @@ function openTraining(index) {
   detailHeading.focus();
 }
 
+function closeTraining() {
+  const previousIndex = selectedIndex;
+  selectedIndex = null;
+  render();
+  if (previousIndex === nextTrainingIndex) {
+    nextTrainingButton.focus();
+  } else {
+    trainingList.children[previousIndex]?.firstElementChild.focus();
+  }
+}
+
 nextTrainingButton.addEventListener("click", () => {
-  if (nextTrainingIndex !== null) openTraining(nextTrainingIndex);
+  if (nextTrainingIndex === null) return;
+  if (nextTrainingIndex === selectedIndex) {
+    closeTraining();
+  } else {
+    openTraining(nextTrainingIndex);
+  }
 });
+document.querySelector("#close-training").addEventListener("click", closeTraining);
 
 function render() {
   renderNextTraining();

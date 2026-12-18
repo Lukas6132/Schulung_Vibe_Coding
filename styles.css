@@ -59,6 +59,7 @@ main { padding-block: clamp(1.25rem, 4vw, 3rem); }
 .next-training-meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--muted); font-weight: 400; }
 .next-training-action { color: var(--accent-dark); }
 .next-training-open:hover .next-training-action { text-decoration: underline; }
+.next-training-open[aria-expanded="true"] .next-training-arrow { display: none; }
 
 .workspace {
   display: grid;

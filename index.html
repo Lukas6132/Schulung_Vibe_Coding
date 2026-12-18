@@ -19,7 +19,8 @@
     <section class="next-training" aria-labelledby="next-training-heading">
       <h2 id="next-training-heading">Nächste Schulung</h2>
       <p id="empty-next-training">Keine kommende Schulung</p>
-      <button type="button" class="next-training-open" id="open-next-training" hidden>
+      <button type="button" class="next-training-open" id="open-next-training"
+        aria-controls="training-detail" aria-expanded="false" hidden>
         <span class="next-training-info">
           <strong id="next-training-title"></strong>
           <span class="next-training-meta">
@@ -27,7 +28,10 @@
             <span id="next-training-place"></span>
           </span>
         </span>
-        <span class="next-training-action">Details öffnen <span aria-hidden="true">→</span></span>
+        <span class="next-training-action">
+          <span id="next-training-action-label">Details öffnen</span>
+          <span class="next-training-arrow" aria-hidden="true">→</span>
+        </span>
       </button>
     </section>
     <div class="workspace">
@@ -53,6 +57,7 @@
           <div class="actions">
             <button type="button" id="edit-training">Bearbeiten</button>
             <button type="button" class="danger" id="delete-training">Löschen</button>
+            <button type="button" id="close-training">Details schließen</button>
           </div>
         </div>
 
