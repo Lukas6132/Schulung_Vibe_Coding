@@ -1,10 +1,120 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <title>Hallo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schulungsplaner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>Hallo</h1>
+  <header class="site-header">
+    <div class="shell">
+      <h1>Schulungsplaner</h1>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="storage-error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="panel overview" aria-labelledby="overview-heading">
+        <div class="section-header">
+          <h2 id="overview-heading" tabindex="-1">Schulungen</h2>
+          <button type="button" class="primary" id="add-training">Schulung anlegen</button>
+        </div>
+        <p id="empty-trainings" class="empty">Du hast noch keine Schulung angelegt.</p>
+        <ul class="training-list" id="training-list"></ul>
+      </section>
+
+      <div class="panel placeholder" id="empty-detail">
+        <p>Wähle eine Schulung aus, um ihre Details zu sehen.</p>
+      </div>
+      <section class="panel details" id="training-detail" aria-labelledby="detail-heading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="detail-heading" tabindex="-1"></h2>
+            <p class="meta"><time id="training-time"></time></p>
+            <p class="meta" id="training-place"></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="edit-training">Bearbeiten</button>
+            <button type="button" class="danger" id="delete-training">Löschen</button>
+          </div>
+        </div>
+
+        <section class="detail-section" aria-labelledby="participants-heading">
+          <div class="section-header">
+            <h3 id="participants-heading" tabindex="-1">Teilnehmende</h3>
+            <button type="button" id="add-participant">Person hinzufügen</button>
+          </div>
+          <p id="empty-participants" class="empty">Du hast noch keine Teilnehmenden eingetragen.</p>
+          <ul class="record-list" id="participant-list"></ul>
+        </section>
+
+        <section class="detail-section" aria-labelledby="contacts-heading">
+          <div class="section-header">
+            <h3 id="contacts-heading" tabindex="-1">Externe Ansprechpartner</h3>
+            <button type="button" id="add-contact">Kontakt hinzufügen</button>
+          </div>
+          <p id="empty-contacts" class="empty">Du hast noch keine externen Kontakte eingetragen.</p>
+          <ul class="record-list" id="contact-list"></ul>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="editor-form">
+      <h2 id="editor-heading"></h2>
+      <div id="editor-fields"></div>
+      <p class="error" id="editor-error" role="alert" hidden></p>
+      <div class="actions form-actions">
+        <button type="button" id="cancel-editor">Abbrechen</button>
+        <button type="submit" class="primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="training-fields">
+    <label>Titel <input name="title" required autofocus></label>
+    <div class="date-fields">
+      <label>Datum <input name="date" type="date" required></label>
+      <label>Uhrzeit <input name="time" type="time" required></label>
+    </div>
+    <label>Ort <input name="place" required></label>
+  </template>
+
+  <template id="participant-fields">
+    <label>Name <input name="name" required autofocus></label>
+    <label>Status
+      <select name="status" required>
+        <option value="Offen">Offen</option>
+        <option value="Zugesagt">Zugesagt</option>
+        <option value="Abgesagt">Abgesagt</option>
+      </select>
+    </label>
+  </template>
+
+  <template id="contact-fields">
+    <label>Name <input name="name" required autofocus></label>
+    <label>Organisation (optional) <input name="organization"></label>
+    <label>E-Mail-Adresse (optional) <input name="email" type="email"></label>
+    <label>Telefonnummer (optional) <input name="phone" type="tel"></label>
+    <label>Notiz (optional) <textarea name="note" rows="3"></textarea></label>
+  </template>
+
+  <template id="record">
+    <li class="record">
+      <div class="record-content">
+        <p class="record-name"></p>
+        <span class="status" hidden></span>
+        <dl class="contact-data" hidden></dl>
+      </div>
+      <div class="actions">
+        <button class="edit-record" type="button">Bearbeiten</button>
+        <button class="remove-record danger" type="button">Entfernen</button>
+      </div>
+    </li>
+  </template>
 </body>
 </html>
