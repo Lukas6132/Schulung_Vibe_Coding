@@ -8,10 +8,14 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell">
+  <header class="site-header shell">
+    <div class="header-content">
       <h1>Schulungsplaner</h1>
+      <button type="button" class="primary" id="add-training">
+        <span aria-hidden="true">+</span> Schulung anlegen
+      </button>
     </div>
+    <img class="header-photo" src="bilder/seminarraum.jpg" width="1440" height="480" alt="" fetchpriority="high">
   </header>
 
   <main class="shell">
@@ -37,16 +41,16 @@
       </section>
 
       <section class="confirmation-card" aria-labelledby="confirmation-heading">
-        <h2 id="confirmation-heading">Zusagen</h2>
-        <p class="confirmation-result" role="status" aria-atomic="true"><strong id="confirmation-count">–</strong><span id="confirmation-total"></span></p>
+        <div>
+          <h2 id="confirmation-heading">Zusagen</h2>
+          <p class="confirmation-result" role="status" aria-atomic="true"><strong id="confirmation-count">–</strong><span id="confirmation-total"></span></p>
+        </div>
+        <img class="confirmation-photo" src="bilder/notizbuch.jpg" width="480" height="320" alt="">
       </section>
     </div>
     <div class="workspace">
       <section class="panel overview" aria-labelledby="overview-heading">
-        <div class="section-header">
-          <h2 id="overview-heading" tabindex="-1">Schulungen</h2>
-          <button type="button" class="primary" id="add-training">Schulung anlegen</button>
-        </div>
+        <h2 id="overview-heading" tabindex="-1">Schulungen</h2>
         <p id="empty-trainings" class="empty">Du hast noch keine Schulung angelegt.</p>
         <ul class="training-list" id="training-list"></ul>
       </section>
