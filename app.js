@@ -1,6 +1,11 @@
 "use strict";
 
 const storageKey = "schulungsplaner.schulungen";
+const nextTrainingButton = document.querySelector("#open-next-training");
+const emptyNextTraining = document.querySelector("#empty-next-training");
+const nextTrainingTitle = document.querySelector("#next-training-title");
+const nextTrainingTime = document.querySelector("#next-training-time");
+const nextTrainingPlace = document.querySelector("#next-training-place");
 const trainingList = document.querySelector("#training-list");
 const emptyTrainings = document.querySelector("#empty-trainings");
 const emptyDetail = document.querySelector("#empty-detail");
@@ -44,6 +49,8 @@ const contactLabels = {
 let storedValue = null;
 let trainings = [];
 let selectedIndex = null;
+let nextTrainingIndex = null;
+let nextTrainingTimer;
 let submitEditor;
 let savedFocus;
 
@@ -89,7 +96,50 @@ function formatStart(training) {
   return day + "." + month + "." + year + " um " + training.time + " Uhr";
 }
 
+function renderNextTraining() {
+  clearTimeout(nextTrainingTimer);
+  const now = Date.now();
+  let nextStart = Infinity;
+  nextTrainingIndex = null;
+  trainings.forEach((training, index) => {
+    const [year, month, day] = training.date.split("-").map(Number);
+    const [hour, minute] = training.time.split(":").map(Number);
+    const date = new Date(0);
+    date.setFullYear(year, month - 1, day);
+    date.setHours(hour, minute, 0, 0);
+    const start = date.getTime();
+    if (start > now && start < nextStart) {
+      nextStart = start;
+      nextTrainingIndex = index;
+    }
+  });
+
+  const next = trainings[nextTrainingIndex];
+  nextTrainingButton.hidden = !next;
+  emptyNextTraining.hidden = Boolean(next);
+  if (!next) return;
+
+  nextTrainingTitle.textContent = next.title;
+  nextTrainingTime.dateTime = next.date + "T" + next.time;
+  nextTrainingTime.textContent = formatStart(next);
+  nextTrainingPlace.textContent = next.place;
+  // Browser timers accept delays of up to about 24 days.
+  const delay = Math.min(nextStart - now, 2_147_483_647);
+  nextTrainingTimer = setTimeout(renderNextTraining, delay);
+}
+
+function openTraining(index) {
+  selectedIndex = index;
+  render();
+  detailHeading.focus();
+}
+
+nextTrainingButton.addEventListener("click", () => {
+  if (nextTrainingIndex !== null) openTraining(nextTrainingIndex);
+});
+
 function render() {
+  renderNextTraining();
   trainingList.replaceChildren();
   emptyTrainings.hidden = trainings.length > 0;
   trainings.forEach((training, index) => {
@@ -107,11 +157,7 @@ function render() {
     summary.className = "meta";
     summary.textContent = formatStart(training) + " · " + training.place;
     button.append(title, summary);
-    button.addEventListener("click", () => {
-      selectedIndex = index;
-      render();
-      detailHeading.focus();
-    });
+    button.addEventListener("click", () => openTraining(index));
     row.append(button);
     trainingList.append(row);
   });
