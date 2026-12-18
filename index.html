@@ -16,24 +16,31 @@
 
   <main class="shell">
     <p id="storage-error" class="error" role="alert" hidden></p>
-    <section class="next-training" aria-labelledby="next-training-heading">
-      <h2 id="next-training-heading">Nächste Schulung</h2>
-      <p id="empty-next-training">Keine kommende Schulung</p>
-      <button type="button" class="next-training-open" id="open-next-training"
-        aria-controls="training-detail" aria-expanded="false" hidden>
-        <span class="next-training-info">
-          <strong id="next-training-title"></strong>
-          <span class="next-training-meta">
-            <time id="next-training-time"></time>
-            <span id="next-training-place"></span>
+    <div class="highlights">
+      <section class="next-training" aria-labelledby="next-training-heading">
+        <h2 id="next-training-heading">Nächste Schulung</h2>
+        <p id="empty-next-training">Keine kommende Schulung</p>
+        <button type="button" class="next-training-open" id="open-next-training"
+          aria-controls="training-detail" aria-expanded="false" hidden>
+          <span class="next-training-info">
+            <strong id="next-training-title"></strong>
+            <span class="next-training-meta">
+              <time id="next-training-time"></time>
+              <span id="next-training-place"></span>
+            </span>
           </span>
-        </span>
-        <span class="next-training-action">
-          <span id="next-training-action-label">Details öffnen</span>
-          <span class="next-training-arrow" aria-hidden="true">→</span>
-        </span>
-      </button>
-    </section>
+          <span class="next-training-action">
+            <span id="next-training-action-label">Details öffnen</span>
+            <span class="next-training-arrow" aria-hidden="true">→</span>
+          </span>
+        </button>
+      </section>
+
+      <section class="confirmation-card" aria-labelledby="confirmation-heading">
+        <h2 id="confirmation-heading">Zusagen</h2>
+        <p class="confirmation-result" role="status" aria-atomic="true"><strong id="confirmation-count">–</strong><span id="confirmation-total"></span></p>
+      </section>
+    </div>
     <div class="workspace">
       <section class="panel overview" aria-labelledby="overview-heading">
         <div class="section-header">

@@ -7,6 +7,8 @@ const nextTrainingTitle = document.querySelector("#next-training-title");
 const nextTrainingTime = document.querySelector("#next-training-time");
 const nextTrainingPlace = document.querySelector("#next-training-place");
 const nextTrainingActionLabel = document.querySelector("#next-training-action-label");
+const confirmationCount = document.querySelector("#confirmation-count");
+const confirmationTotal = document.querySelector("#confirmation-total");
 const trainingList = document.querySelector("#training-list");
 const emptyTrainings = document.querySelector("#empty-trainings");
 const emptyDetail = document.querySelector("#empty-detail");
@@ -97,6 +99,14 @@ function formatStart(training) {
   return day + "." + month + "." + year + " um " + training.time + " Uhr";
 }
 
+function renderConfirmations(training) {
+  const participants = training?.participants;
+  const count = participants ? String(participants.filter(({ status }) => status === "Zugesagt").length) : "–";
+  const total = participants ? " von " + participants.length + " zugesagt" : "";
+  if (confirmationCount.textContent !== count) confirmationCount.textContent = count;
+  if (confirmationTotal.textContent !== total) confirmationTotal.textContent = total;
+}
+
 function renderNextTraining() {
   clearTimeout(nextTrainingTimer);
   const now = Date.now();
@@ -116,6 +126,7 @@ function renderNextTraining() {
   });
 
   const next = trainings[nextTrainingIndex];
+  renderConfirmations(next);
   const detailsAreOpen = Boolean(next) && nextTrainingIndex === selectedIndex;
   nextTrainingButton.setAttribute("aria-expanded", String(detailsAreOpen));
   nextTrainingActionLabel.textContent = detailsAreOpen ? "Details schließen" : "Details öffnen";
